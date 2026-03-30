@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Netflix</h1>
+        <div class="theme-controls">
+            <button id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Alternar tema claro/escuro">🌗</button>
+        </div>
+    </header>
+    <main aria-labelledby="who-heading">
+        <h2 id="who-heading">Quem está assistindo?</h2>
+
+        <nav aria-label="Perfis de usuário" role="navigation">
+            <ul class="profiles">
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" class="profile-button" aria-label="Selecionar Perfil 1">
+                        <figure>
+                            <img src="/assets/perfil-1.jpeg" alt="Uma figura de animação de um homem stop-motion com olhos grandes e um traje vitoriano gótico está sobre um fundo roxo e azul-petróleo de estilo caprichoso.">
+                            <figcaption>Paulo Barbosa</figcaption>
+                        </figure>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" class="profile-button" aria-label="Selecionar Perfil 2">
+                        <figure>
+                            <img src="/assets/perfil-2.jpeg" alt="Uma figura de animação de uma mulher stop-motion com olhos grandes e um traje vitoriano gótico está sobre um fundo roxo e azul-petróleo de estilo caprichoso.">
+                            <figcaption>Jéssica Carolyne</figcaption>
+                        </figure>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" class="profile-button" aria-label="Selecionar Perfil 3">
+                        <figure>
+                            <img src="/assets/perfil-3.jpeg" alt="Uma figura de animação de uma mulher stop-motion com olhos grandes e um traje vitoriano gótico está sobre um fundo roxo e azul-petróleo de estilo caprichoso.">
+                            <figcaption>Ricardo Santana</figcaption>
+                        </figure>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" class="profile-button" aria-label="Selecionar Perfil 4">
+                        <figure>
+                            <img src="/assets/perfil-4.jpeg" alt="Uma figura de animação de uma mulher stop-motion com olhos grandes e um traje vitoriano gótico está sobre um fundo roxo e azul-petróleo de estilo caprichoso.">
+                            <figcaption>Ana Lalu</figcaption>
+                        </figure>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </main>
+
+    <footer>
+        <p>© Netflix</p>
+    </footer>
+        <script src="theme.js"></script>
+        <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // marca perfil previamente selecionado (se existir no localStorage)
+            var storedName = localStorage.getItem('perfilAtivoNome');
+            var storedImg = localStorage.getItem('perfilAtivoImagem');
+            document.querySelectorAll('.profile-button').forEach(function (el) {
+                var nameEl = el.querySelector('figcaption');
+                var img = el.querySelector('img');
+                if ((nameEl && storedName && nameEl.textContent.trim() === storedName) ||
+                    (img && storedImg && img.src === storedImg)) {
+                    el.classList.add('selected');
+                }
+
+                el.addEventListener('click', function (e) {
+                    // adiciona classe visual imediatamente
+                    el.classList.add('selected');
+                    // armazena nome e imagem do perfil no localStorage antes de navegar
+                    var img = el.querySelector('img');
+                    var nameEl = el.querySelector('figcaption');
+                    if (nameEl) localStorage.setItem('perfilAtivoNome', nameEl.textContent.trim());
+                    if (img) localStorage.setItem('perfilAtivoImagem', img.src);
+
+                    var href = el.getAttribute('href');
+                    if (href) {
+                        // navega para a página de catálogo
+                        window.location.href = href;
+                    }
+                });
+            });
+        });
+        </script>
+    <script src="js/index.js"></script>
+</body>
+</html>
